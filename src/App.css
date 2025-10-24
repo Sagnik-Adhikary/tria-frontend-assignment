@@ -1,15 +1,19 @@
 @import "tailwindcss";
 
-/* General App Styling */
+/* Professional Dark Theme */
 :root {
-  --primary-bg: #f4f7f6;
-  --secondary-bg: #ffffff;
-  --text-primary: #1a1a1a;
-  --text-secondary: #5c5c5c;
-  --accent-color: #007bff;
-  --accent-hover: #0056b3;
-  --border-color: #e0e0e0;
-  --shadow: 0 4px 6px rgba(0, 0, 0, 0.05);
+  --primary-bg: #0a0a0a;
+  --secondary-bg: #1a1a1a;
+  --card-bg: #2a2a2a;
+  --text-primary: #ffffff;
+  --text-secondary: #b0b0b0;
+  --text-muted: #808080;
+  --accent-color: #3b82f6;
+  --accent-hover: #2563eb;
+  --border-color: #404040;
+  --border-light: #333333;
+  --shadow: 0 4px 12px rgba(0, 0, 0, 0.3);
+  --shadow-lg: 0 8px 24px rgba(0, 0, 0, 0.4);
 }
 
 body {
@@ -18,6 +22,7 @@ body {
     Ubuntu, Cantarell, 'Open Sans', 'Helvetica Neue', sans-serif;
   background-color: var(--primary-bg);
   color: var(--text-primary);
+  overflow-x: hidden;
 }
 
 .container {
@@ -49,27 +54,40 @@ header h1 {
 }
 
 .card {
-  background-color: var(--secondary-bg);
-  border-radius: 8px;
+  background-color: var(--card-bg);
+  border-radius: 12px;
   padding: 1.5rem;
   box-shadow: var(--shadow);
   border: 1px solid var(--border-color);
+  transition: all 0.3s ease;
+}
+
+.card:hover {
+  box-shadow: var(--shadow-lg);
+  transform: translateY(-2px);
 }
 
 /* Search Bar */
 .search-bar {
   width: 100%;
-  padding: 0.75rem 1rem;
+  padding: 0.75rem 1rem 0.75rem 3rem;
   font-size: 1rem;
-  border-radius: 6px;
+  border-radius: 8px;
   border: 1px solid var(--border-color);
+  background-color: var(--secondary-bg);
+  color: var(--text-primary);
   box-sizing: border-box;
+  transition: all 0.3s ease;
 }
 
 .search-bar:focus {
   outline: none;
   border-color: var(--accent-color);
-  box-shadow: 0 0 0 2px rgba(0, 123, 255, 0.25);
+  box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.1);
+}
+
+.search-bar::placeholder {
+  color: var(--text-muted);
 }
 
 /* Contact List */
@@ -97,27 +115,31 @@ header h1 {
   align-items: center;
   gap: 1rem;
   padding: 1rem;
-  border: 1px solid var(--border-color);
-  border-radius: 6px;
-  transition: background-color 0.2s, box-shadow 0.2s;
+  border: 1px solid var(--border-light);
+  border-radius: 8px;
+  transition: all 0.3s ease;
+  background-color: var(--secondary-bg);
 }
 
 .contact-item:hover {
-  background-color: #fafafa;
+  background-color: var(--card-bg);
   box-shadow: var(--shadow);
+  transform: translateX(4px);
 }
 
 .contact-avatar img {
   width: 50px;
   height: 50px;
   border-radius: 50%;
-  background-color: var(--primary-bg);
+  background-color: var(--card-bg);
+  border: 2px solid var(--border-color);
 }
 
 .contact-details h3 {
   margin: 0;
   font-size: 1.1rem;
   color: var(--text-primary);
+  font-weight: 600;
 }
 
 .contact-details p {
@@ -151,13 +173,20 @@ header h1 {
   padding: 0.75rem;
   font-size: 1rem;
   border: 1px solid var(--border-color);
-  border-radius: 6px;
+  border-radius: 8px;
+  background-color: var(--secondary-bg);
+  color: var(--text-primary);
+  transition: all 0.3s ease;
 }
 
 .form-group input:focus {
   outline: none;
   border-color: var(--accent-color);
-  box-shadow: 0 0 0 2px rgba(0, 123, 255, 0.25);
+  box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.1);
+}
+
+.form-group input::placeholder {
+  color: var(--text-muted);
 }
 
 .submit-btn {
@@ -167,14 +196,18 @@ header h1 {
   color: #fff;
   background-color: var(--accent-color);
   border: none;
-  border-radius: 6px;
+  border-radius: 8px;
   cursor: pointer;
-  transition: background-color 0.2s;
+  transition: all 0.3s ease;
 }
 
 .submit-btn:hover {
   background-color: var(--accent-hover);
+  transform: translateY(-2px);
+  box-shadow: var(--shadow);
 }
+
+/* Clean Modal Styles - Using Tailwind Classes */
 
 /* Spinner */
 .spinner {
@@ -194,4 +227,27 @@ header h1 {
   100% {
     transform: rotate(360deg);
   }
+}
+
+/* Spotlight Animation */
+@keyframes spotlight {
+  0% {
+    opacity: 0;
+    transform: translate(-72%, -62%) scale(0.5);
+  }
+  100% {
+    opacity: 1;
+    transform: translate(-50%, -40%) scale(1);
+  }
+}
+
+/* Spotlight Animation Class */
+.animate-spotlight {
+  opacity: 0;
+  animation: spotlight 2s ease 0.75s 1 forwards;
+}
+
+/* Ensure animation overrides initial opacity */
+.animate-spotlight.animate-spotlight {
+  animation: spotlight 2s ease 0.75s 1 forwards;
 }

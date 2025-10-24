@@ -3,6 +3,7 @@ import { Toaster, toast } from 'react-hot-toast';
 import ContactList from './components/ContactList';
 import SearchBar from './components/SearchBar';
 import AddContactForm from './components/AddContactForm';
+import Spotlight from './components/Spotlight';
 
 import { Loader2 } from 'lucide-react';
 
@@ -32,9 +33,14 @@ function App() {
     toast.success('Contact added successfully!');
   };
 
-  const filteredContacts = allContacts.filter(contact =>
-    contact.name.toLowerCase().includes(searchTerm.toLowerCase())
-  );
+  const filteredContacts = allContacts.filter(contact => {
+    if (!searchTerm) return true;
+    const searchLower = searchTerm.toLowerCase();
+    const nameMatch = contact.name.toLowerCase().includes(searchLower);
+    const phoneMatch = contact.phone.includes(searchTerm);
+    const emailMatch = contact.email.toLowerCase().includes(searchLower);
+    return nameMatch || phoneMatch || emailMatch;
+  });
 
 
   console.log('About to render, isLoading is:', isLoading);
@@ -42,39 +48,61 @@ function App() {
   return (
     <>
       <Toaster position="top-right" />
-      {/* Main container with a light gray background */}
-      <div className="bg-amber-300 min-h-screen max-w-screen min-w-screen">
-        <div className="max-w-5xl mx-auto p-4 sm:p-6 lg:p-8">
+      {/* Main container with dark background and spotlight effect */}
+      <div className="relative min-h-screen bg-gray-900 overflow-x-hidden">
+        {/* Spotlight Effect */}
+        <Spotlight
+          className="absolute -top-40 left-0 md:-top-20 md:left-60 animate-spotlight"
+          fill="white"
+        />
+        
+        {/* Grid Pattern Background */}
+        <div className="absolute inset-0 pointer-events-none select-none opacity-20">
+          <div 
+            className="w-full h-full"
+            style={{
+              backgroundSize: '40px 40px',
+              backgroundImage: 'linear-gradient(to right, #374151 1px, transparent 1px), linear-gradient(to bottom, #374151 1px, transparent 1px)'
+            }}
+          />
+        </div>
+
+        <div className="relative z-10 max-w-7xl mx-auto p-4 sm:p-6 lg:p-8">
           <header className="text-center mb-8">
-            <h1 className="text-4xl font-bold text-slate-800">Contact List</h1>
+            <h1 className="text-5xl font-bold text-white mb-2">Contact Manager</h1>
+            <p className="text-gray-400 text-lg">Professional Contact Management System</p>
           </header>
 
-          {/* Grid layout for the main content */}
-          <main className="grid grid-cols-1 md:grid-cols-3 gap-8">
-            {/* Contacts section, taking 2/3 of the space on medium screens */}
-            <div className="md:col-span-2 bg-white p-6 rounded-lg shadow-md">
-              <h2 className="text-2xl font-semibold text-slate-700 mb-4">My Contacts</h2>
+          {/* Main content area */}
+          <main className="space-y-8">
+            {/* Add Contact Button - Top Section */}
+            <div className="flex justify-center">
+              <AddContactForm onAddContact={handleAddContact} />
+            </div>
+
+            {/* Search and Contacts section */}
+            <div className="bg-gray-800 p-6 rounded-xl shadow-xl border border-gray-700">
+              <div className="flex items-center justify-between mb-6">
+                <h2 className="text-2xl font-semibold text-white">My Contacts</h2>
+                <span className="text-gray-400 text-sm">
+                  {filteredContacts.length} contact{filteredContacts.length !== 1 ? 's' : ''}
+                </span>
+              </div>
+              
               <SearchBar searchTerm={searchTerm} onSearchChange={setSearchTerm} />
+              
               {isLoading ? (
-                // If isLoading is true, show the Spinner
                 <div className="flex items-center justify-center py-12">
-                  <div className="flex items-center space-x-2 text-slate-500">
-                    <Loader2 className="h-6 w-6 animate-spin" />
-                    <span>Loading...</span>
+                  <div className="flex items-center space-x-3 text-gray-400">
+                    <Loader2 className="h-8 w-8 animate-spin" />
+                    <span className="text-lg">Loading contacts...</span>
                   </div>
                 </div>
               ) : (
-                // If isLoading is false, show the ContactList
                 <div className="mt-6">
                   <ContactList contacts={filteredContacts} />
                 </div>
               )}
-            </div>
-
-            {/* Add Contact form, taking 1/3 of the space */}
-            <div className="bg-white p-6 rounded-lg shadow-md">
-              <h2 className="text-2xl font-semibold text-slate-700 mb-4">Add New Contact</h2>
-              <AddContactForm onAddContact={handleAddContact} />
             </div>
           </main>
         </div>
